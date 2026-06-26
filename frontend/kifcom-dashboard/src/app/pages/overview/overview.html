@@ -1,0 +1,68 @@
+<div class="overview">
+
+  <div class="page-header">
+    <h1>Vue générale</h1>
+    <p>Tableau de bord e-commerce — 30 derniers jours</p>
+  </div>
+
+  @if (!kpis) {
+    <div class="loading">Chargement des données...</div>
+  }
+
+  @if (kpis) {
+    <div class="kpi-grid">
+
+      <div class="kpi-card">
+        <div class="kpi-icon">💰</div>
+        <div class="kpi-label">Chiffre d'affaires</div>
+        <div class="kpi-value">{{ kpis.chiffre_affaires_mad | number:'1.0-0' }} MAD</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">🛒</div>
+        <div class="kpi-label">Commandes</div>
+        <div class="kpi-value">{{ kpis.total_commandes }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">📦</div>
+        <div class="kpi-label">Panier moyen</div>
+        <div class="kpi-value">{{ kpis.panier_moyen_mad | number:'1.0-2' }} MAD</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">📢</div>
+        <div class="kpi-label">Spend publicitaire</div>
+        <div class="kpi-value">{{ kpis.total_spend_mad | number:'1.0-0' }} MAD</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-label">ROAS moyen</div>
+        <div class="kpi-value">{{ kpis.roas_moyen | number:'1.0-2' }}x</div>
+      </div>
+
+      <div class="kpi-card cod">
+        <div class="kpi-icon">🚚</div>
+        <div class="kpi-label">Taux confirmation COD</div>
+        <div class="kpi-value">{{ kpis.taux_confirmation_cod }}%</div>
+        <div class="kpi-sub">
+          {{ kpis.cod_confirmes }} / {{ kpis.total_commandes_cod }} commandes
+        </div>
+      </div>
+
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card large">
+        <h3>Évolution des ventes</h3>
+        <canvas id="graphiqueVentes"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Top 5 produits</h3>
+        <canvas id="graphiqueProduits"></canvas>
+      </div>
+    </div>
+  }
+
+</div>

@@ -1,0 +1,97 @@
+<div class="orders">
+
+  <div class="page-header">
+    <h1>Commandes</h1>
+    <p>Shopify + WooCommerce — 30 derniers jours</p>
+  </div>
+
+  @if (!codStats) {
+    <div class="loading">Chargement des données...</div>
+  }
+
+  @if (codStats) {
+
+    <!-- Stats COD -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon">📦</div>
+        <div class="kpi-label">Total COD</div>
+        <div class="kpi-value">{{ codStats.total_cod }}</div>
+      </div>
+      <div class="kpi-card bon">
+        <div class="kpi-icon">✅</div>
+        <div class="kpi-label">Confirmées</div>
+        <div class="kpi-value">{{ codStats.confirmes }}</div>
+        <div class="kpi-sub">{{ codStats.taux_confirmation }}%</div>
+      </div>
+      <div class="kpi-card attente">
+        <div class="kpi-icon">⏳</div>
+        <div class="kpi-label">En attente</div>
+        <div class="kpi-value">{{ codStats.en_attente }}</div>
+      </div>
+      <div class="kpi-card annule">
+        <div class="kpi-icon">❌</div>
+        <div class="kpi-label">Annulées</div>
+        <div class="kpi-value">{{ codStats.annules }}</div>
+        <div class="kpi-sub">{{ codStats.taux_annulation }}%</div>
+      </div>
+    </div>
+
+    <!-- Graphiques -->
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Statuts COD</h3>
+        <canvas id="graphiqueCod"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Revenue par ville</h3>
+        <canvas id="graphiqueVilles"></canvas>
+      </div>
+    </div>
+
+    <!-- Tableau commandes -->
+    <div class="table-card">
+      <h3>Dernières commandes</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Source</th>
+            <th>Date</th>
+            <th>Montant</th>
+            <th>Paiement</th>
+            <th>Ville</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (o of orders; track o.id) {
+            <tr>
+              <td class="order-id">{{ o.order_id }}</td>
+              <td>
+                <span class="source-badge">{{ o.source }}</span>
+              </td>
+              <td>{{ o.date | date:'dd/MM/yyyy' }}</td>
+              <td><strong>{{ o.amount_mad | number:'1.0-2' }} MAD</strong></td>
+              <td>
+                @if (o.is_cod) {
+                  <span class="cod-badge">COD</span>
+                } @else {
+                  <span class="card-badge">Carte</span>
+                }
+              </td>
+              <td>{{ o.city }}</td>
+              <td>
+                <span [class]="'statut-badge ' + badgeStatut(o.status)">
+                  {{ statut(o.status) }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  }
+
+</div>

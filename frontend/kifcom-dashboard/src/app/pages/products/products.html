@@ -1,0 +1,66 @@
+<div class="products">
+
+  <div class="page-header">
+    <h1>Produits</h1>
+    <p>Performance et stock — toutes sources</p>
+  </div>
+
+  @if (products.length === 0) {
+    <div class="loading">Chargement des données...</div>
+  }
+
+  @if (products.length > 0) {
+
+    <div class="chart-card">
+      <h3>Top 5 produits — Revenue vs Unités vendues</h3>
+      <canvas id="graphiqueProduits"></canvas>
+    </div>
+
+    <div class="table-card">
+      <h3>Tous les produits</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Produit</th>
+            <th>Source</th>
+            <th>Prix (MAD)</th>
+            <th>Vendus</th>
+            <th>Revenue (MAD)</th>
+            <th>Contribution</th>
+            <th>Retours</th>
+            <th>Stock</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of products; track p.id) {
+            <tr>
+              <td class="product-name">{{ p.name }}</td>
+              <td>
+                <span class="source-badge">{{ p.source }}</span>
+              </td>
+              <td>{{ p.price_mad | number:'1.0-2' }}</td>
+              <td>{{ p.total_sold | number:'1.0-0' }}</td>
+              <td><strong>{{ p.total_revenue_mad | number:'1.0-0' }}</strong></td>
+              <td>
+                <div class="progress-bar">
+                  <div class="progress-fill"
+                    [style.width]="contribution(p.total_revenue_mad) + '%'">
+                  </div>
+                  <span>{{ contribution(p.total_revenue_mad) }}%</span>
+                </div>
+              </td>
+              <td>{{ p.return_count }}</td>
+              <td>
+                <span [class]="'stock-badge ' + badgeStock(p.stock)">
+                  {{ p.stock }} — {{ labelStock(p.stock) }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  }
+
+</div>

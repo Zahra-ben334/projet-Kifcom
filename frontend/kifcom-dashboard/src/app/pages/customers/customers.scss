@@ -1,0 +1,115 @@
+.customers {
+  padding: 28px;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.page-header {
+  margin-bottom: 28px;
+  h1 { font-size: 26px; font-weight: 700; color: #1e293b; margin: 0; }
+  p  { color: #64748b; margin: 4px 0 0; font-size: 14px; }
+}
+
+.loading {
+  text-align: center;
+  padding: 80px;
+  color: #64748b;
+}
+
+.top-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  h3 { font-size: 13px; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 16px; }
+}
+
+.segments-list {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  h3 { font-size: 13px; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 16px; }
+}
+
+.segment-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+
+  &:last-child { border-bottom: none; }
+
+  .segment-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .segment-count { font-size: 13px; color: #64748b; }
+  .segment-revenue { font-weight: 700; color: #1e293b; font-size: 15px; }
+}
+
+.segment-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  &.vip      { background: #fef3c7; color: #d97706; }
+  &.regulier { background: #dbeafe; color: #2563eb; }
+  &.inactif  { background: #f1f5f9; color: #64748b; }
+  &.autre    { background: #f0fdf4; color: #16a34a; }
+}
+
+.table-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  h3 { font-size: 13px; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 16px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+
+    thead tr {
+      background: #f8fafc;
+      th {
+        padding: 10px 12px;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 600;
+        color: #64748b;
+        text-transform: uppercase;
+        border-bottom: 1px solid #e2e8f0;
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #f1f5f9;
+      &:hover { background: #f8fafc; }
+      td { padding: 10px 12px; color: #334155; }
+    }
+  }
+}
+
+.email { font-size: 13px; color: #64748b !important; }
+.oui   { color: #16a34a; font-size: 13px; }
+.non   { color: #dc2626; font-size: 13px; }
+
+.no-customers {
+  text-align: center;
+  padding: 40px;
+  color: #94a3b8;
+  background: white;
+  border-radius: 12px;
+}

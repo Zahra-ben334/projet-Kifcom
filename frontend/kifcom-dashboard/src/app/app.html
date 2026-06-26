@@ -1,0 +1,29 @@
+<div class="app-container">
+
+  <aside class="sidebar">
+
+    <div class="sidebar-logo">
+      <span class="logo-icon">📊</span>
+      <span class="logo-text">Kifcom 360</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      @for (item of menuItems; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active" class="nav-item">
+          <span class="nav-icon">{{ item.icon }}</span>
+          <span class="nav-label">{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <span>🇲🇦 Marché Marocain</span>
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+    <router-outlet />
+  </main>
+
+</div>

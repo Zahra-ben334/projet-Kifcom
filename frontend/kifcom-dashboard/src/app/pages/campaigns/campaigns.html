@@ -1,0 +1,102 @@
+<div class="campaigns">
+
+  <div class="page-header">
+    <h1>Campagnes publicitaires</h1>
+    <p>Performance Meta Ads — 30 derniers jours</p>
+  </div>
+
+  @if (!summary) {
+    <div class="loading">Chargement des données...</div>
+  }
+
+  @if (summary) {
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+
+      <div class="kpi-card">
+        <div class="kpi-icon">💸</div>
+        <div class="kpi-label">Total Spend</div>
+        <div class="kpi-value">{{ summary.total_spend_mad | number:'1.0-0' }} MAD</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">👁️</div>
+        <div class="kpi-label">Impressions</div>
+        <div class="kpi-value">{{ summary.total_impressions | number:'1.0-0' }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">🖱️</div>
+        <div class="kpi-label">Clics</div>
+        <div class="kpi-value">{{ summary.total_clicks | number:'1.0-0' }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">📋</div>
+        <div class="kpi-label">Leads</div>
+        <div class="kpi-value">{{ summary.total_leads | number:'1.0-0' }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-label">ROAS moyen</div>
+        <div class="kpi-value">{{ summary.avg_roas | number:'1.0-2' }}x</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon">🎯</div>
+        <div class="kpi-label">CPL moyen</div>
+        <div class="kpi-value">{{ summary.avg_cpl_mad | number:'1.0-2' }} MAD</div>
+      </div>
+
+    </div>
+
+    <!-- Graphique -->
+    <div class="chart-card">
+      <h3>Spend vs Revenue par campagne</h3>
+      <canvas id="graphiqueCampagnes"></canvas>
+    </div>
+
+    <!-- Tableau des campagnes -->
+    <div class="table-card">
+      <h3>Détail par campagne</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Campagne</th>
+            <th>Spend (MAD)</th>
+            <th>Impressions</th>
+            <th>Clics</th>
+            <th>CTR</th>
+            <th>Leads</th>
+            <th>CPL (MAD)</th>
+            <th>Revenue (MAD)</th>
+            <th>ROAS</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of campaigns; track c.campaign_name) {
+            <tr>
+              <td class="nom-campagne">{{ c.campaign_name }}</td>
+              <td>{{ c.spend_mad | number:'1.0-0' }}</td>
+              <td>{{ c.impressions | number:'1.0-0' }}</td>
+              <td>{{ c.clicks | number:'1.0-0' }}</td>
+              <td>{{ c.ctr }}%</td>
+              <td>{{ c.leads | number:'1.0-0' }}</td>
+              <td>{{ c.cpl_mad | number:'1.0-2' }}</td>
+              <td>{{ c.revenue_mad | number:'1.0-0' }}</td>
+              <td>
+                <span [class]="'badge ' + couleurRoas(c.roas)">
+                  {{ c.roas }}x
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  }
+
+</div>
